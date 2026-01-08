@@ -1,0 +1,572 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #021b30;
+}
+
+/* Header */
+header {
+    position: absolute;
+    width: 100%;
+    z-index: 10;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 60px;
+}
+
+.logo {
+    color: white;
+    font-family: 'Playfair Display SC', serif;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration:none;
+    color: white;
+    font-size: 1.5rem;
+    transition: opacity 0.3s ease;
+}
+
+.nav-links a:hover {
+    opacity: 0.7;
+}
+
+/* HERO SECTION */
+.hero {
+    height: 100vh;
+    background-image: url("../images/home-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Overlay */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+/* Hero Text */
+.hero-overlay {
+    position: relative;
+    text-align: center;
+    color: white;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero-overlay h1 {
+    font-family: 'Playfair Display SC', serif;
+    font-size: 6.8rem; /* reduced by 1 unit */
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+
+    /* Extra glittery gold */
+    background: linear-gradient(
+        45deg,
+        #fff8dc,
+        #f6e27f,
+        #ffd700,
+        #f6e27f,
+        #fff8dc
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+        0 0 8px rgba(255, 215, 0, 0.6),
+        0 0 16px rgba(255, 215, 0, 0.4);
+}
+
+
+.hero-overlay p {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.8rem; /* reduced by 1 unit */
+    margin-bottom: 35px;
+    color: #f5f5f5;
+}
+
+/* Button */
+.btn {
+    text-decoration: none;
+    padding: 14px 36px;
+    background: white;
+    color: black;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-overlay h1 {
+        font-size: 4rem;
+    }
+
+    .hero-overlay p {
+        font-size: 2rem;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+/* ================= DESTINATIONS PAGE ================= */
+
+.destinations {
+    padding: 100px 70px;
+    background: #021b30;
+}
+
+.destinations h2 {
+    font-family: 'Playfair Display SC', serif;
+    font-size: 6rem;
+    text-align: center;
+    margin-bottom: 60px;
+    color: #d4af37;
+}
+
+/* Cards Grid */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 40px;
+}
+
+/* Individual Card */
+.card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 35px rgba(0,0,0,0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 28px 55px rgba(0,0,0,0.18);
+}
+
+/* Card Image */
+.card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+/* Card Text */
+.card h3 {
+    font-family: 'Playfair Display SC', serif;
+    font-size: 1.6rem;
+    margin: 18px 0 6px;
+    color: #111;
+}
+
+.card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: #555;
+    padding-bottom: 22px;
+}
+
+/* Footer fix */
+.site-footer {
+    background: #071627;
+    color: #aaa;
+    text-align: center;
+    padding: 25px;
+}
+
+/* ================= DESTINATIONS NAVBAR ================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(6, 19, 31, 0.95);
+    backdrop-filter: blur(6px);
+    padding: 18px 60px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo */
+.site-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    letter-spacing: 2px;
+
+    /* subtle gold */
+    background: linear-gradient(45deg, #f5e6b3, #d4af37);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Nav links */
+.site-header nav a {
+    font-family: 'Playfair Display', serif;
+    text-decoration: none;
+    color: #e1bd4a;
+    font-size: 1.2rem;
+    margin-left: 28px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Hover underline animation */
+.site-header nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0%;
+    height: 2px;
+    background: #f2f2f2;
+    transition: width 0.3s ease;
+}
+
+.site-header nav a:hover::after {
+    width: 100%;
+}
+
+.site-header nav a:hover {
+    color: #d4af37;
+}
+
+
+
+/* ================= RESPONSIVE NAVBAR ================= */
+@media (max-width: 768px) {
+    .site-header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 20px;
+    }
+
+    .site-header nav a {
+        margin-left: 16px;
+        font-size: 1.1rem;
+    }
+}
+
+/* ================= RESPONSIVE DESTINATIONS ================= */
+
+@media (max-width: 768px) {
+    .destinations {
+        padding: 70px 20px;
+    }
+
+    .destinations h2 {
+        font-size: 2.3rem;
+    }
+}
+
+/* ================= PACKAGES PAGE ================= */
+
+.packages {
+    padding: 100px 70px;
+    background: #021b30;
+}
+
+.packages h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 60px;
+    color: #d4af37;
+}
+
+/* Package Cards Grid */
+.package-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+/* Individual Package Card */
+.package-card {
+    /* Golden border for ALL packages */
+    border: 2px solid #d4af37;
+
+    box-shadow: 0 18px 35px rgba(212, 175, 55, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#goa-package {
+    background: 
+        linear-gradient(
+            rgba(255, 255, 255, 0.45),
+            rgba(255, 255, 255, 0.65)
+        ),
+        url(../images/goa.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 18px;
+    padding: 30px;
+}
+#japan-package{
+background: 
+        linear-gradient(
+            rgba(255, 255, 255, 0.45),
+            rgba(255, 255, 255, 0.85)
+        ),
+        url(../images/tokyo.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 18px;
+    padding: 30px;
+}
+#kashmir-package{
+background: 
+        linear-gradient(
+            rgba(255, 255, 255, 0.45),
+            rgba(255, 255, 255, 0.65)
+        ),
+        url(../images/kashmir.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 18px;
+    padding: 30px;
+}
+#european-package{
+    background: 
+        linear-gradient(
+            rgba(255, 255, 255, 0.45),
+            rgba(255, 255, 255, 0.65)
+        ),
+        url(../images/europe.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 18px;
+    padding: 30px;
+}
+
+.package-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 28px 55px rgba(0,0,0,0.18);
+}
+
+/* Featured package */
+.package-card.featured {
+    border: 2px solid #d4af37;
+}
+
+/* Text styling */
+.package-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.duration {
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.price {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 20px;
+}
+
+.package-card ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.package-card ul li {
+    padding: 8px 0;
+    border-bottom: 1px solid #021b30;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .packages {
+        padding: 70px 20px;
+    }
+
+    .packages h2 {
+        font-size: 2.3rem;
+    }
+}
+
+/* ================= CONTACT PAGE ================= */
+
+.contact {
+    padding: 120px 20px;
+    text-align: center;
+    background: #021b30;
+}
+
+.contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    margin-bottom: 10px;
+    color: #d4af37;
+}
+
+.contact-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: #d4af37;
+    margin-bottom: 50px;
+}
+
+/* Form */
+.contact-form {
+    max-width: 500px;
+    margin: auto;
+    padding: 40px;
+    border-radius: 20px;
+
+    border: 2px solid #d4af37;
+    box-shadow: 0 25px 50px #d4af37(0,0,0,0.15);
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 14px 16px;
+    font-size: 1rem;
+    border-radius: 10px;
+    border: 1px solid #021b30;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #d4af37;
+}
+
+/* Button */
+.contact-form button {
+    padding: 14px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+
+    background: linear-gradient(45deg, #f6e27f, #d4af37);
+    color: #111;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(212,175,55,0.4);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+    .contact h2 {
+        font-size: 2.4rem;
+    }
+
+    .contact-form {
+        padding: 30px 20px;
+    }
+}
+/* ================= ABOUT PAGE ================= */
+
+.about {
+    padding: 120px 20px;
+    background-color: #021b30;
+}
+
+
+.about-container {
+    max-width: 900px;
+    margin: auto;
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.45),
+            rgba(255,255,255,0.65)
+        ),
+        url("../images/about.jpg");
+
+    background-size: cover;
+    background-position: center;
+    padding: 60px;
+    border-radius: 20px;
+
+    border: 2px solid #d4af37;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+.about h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    margin-bottom: 25px;
+    color: #111;
+}
+
+.about-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    color: #444;
+}
+
+.about p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 18px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .about-container {
+        padding: 35px 25px;
+    }
+
+    .about h2 {
+        font-size: 2.4rem;
+    }
+}
